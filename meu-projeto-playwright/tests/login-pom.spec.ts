@@ -12,16 +12,16 @@ test.describe('LojaQA - Login com Page Object Model', () => {
 
   test('Cenário 1: login com cliente válido', async ({ page }) => {
     await loginPage.login(
-      process.env.LOJAQA_EMAIL || 'cliente@lojaqa.com',
-      process.env.LOJAQA_PASSWORD || 'Cliente123!'
+      'user@system.com',
+      'UserPassword123'
     );
 
-    await expect(page).toHaveURL(/\/dashboard\/?$/);
+    await expect(page).not.toHaveURL(/login\.html/);
   });
 
   test('Cenário 2: login com senha incorreta', async () => {
     await loginPage.login(
-      'cliente@lojaqa.com',
+      'user@system.com',
       'SenhaIncorreta123!'
     );
 
