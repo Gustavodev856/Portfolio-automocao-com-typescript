@@ -12,19 +12,19 @@ type CenarioLogin = {
 const cenarios: CenarioLogin[] = [
   {
     nome: 'Cliente válido',
-    email: process.env.LOJAQA_EMAIL || 'cliente@lojaqa.com',
-    senha: process.env.LOJAQA_PASSWORD || 'Cliente123!',
+    email: 'user@system.com',
+    senha: 'UserPassword123',
     sucesso: true,
   },
   {
     nome: 'Administrador válido',
-    email: process.env.LOJAQA_ADMIN_EMAIL || 'admin@lojaqa.com',
-    senha: process.env.LOJAQA_ADMIN_PASSWORD || 'Admin123!',
+    email: 'admin@system.com',
+    senha: 'AdminPassword123',
     sucesso: true,
   },
   {
     nome: 'Senha incorreta',
-    email: 'cliente@lojaqa.com',
+    email: 'user@system.com',
     senha: 'SenhaErrada123!',
     sucesso: false,
   },
@@ -38,7 +38,7 @@ for (const cenario of cenarios) {
     await loginPage.login(cenario.email, cenario.senha);
 
     if (cenario.sucesso) {
-      await expect(page).toHaveURL(/\/dashboard\/?$/);
+      await expect(page).toHaveURL(/painel\.html$/);
     } else {
       await expect(loginPage.error).toBeVisible();
     }

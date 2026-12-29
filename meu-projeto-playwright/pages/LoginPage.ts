@@ -27,7 +27,9 @@ export class LoginPage {
 
   // Acessa a tela de login
   async goto(): Promise<void> {
-    await this.page.goto('/login');
+    await this.page.goto(
+      'https://alisonmelo.github.io/tioalison-pe-t4-fap26/projetos-base/01-sistema-login/login.html'
+    );
   }
 
   // Preenche as credenciais e tenta entrar
